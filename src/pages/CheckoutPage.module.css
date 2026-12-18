@@ -1,0 +1,57 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  flex: 2 1 380px;
+  min-width: 0;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.group legend {
+  margin-bottom: var(--space-sm);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+}
+
+/* Два поля в строку, на узком экране — друг под другом */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.row > * {
+  flex: 1 1 200px;
+}
+
+.counter {
+  margin-top: calc(-1 * var(--space-sm));
+  color: var(--color-muted);
+  font-size: 13px;
+  text-align: right;
+}
+
+.near {
+  color: var(--color-warning);
+}
+
+.over {
+  color: var(--color-danger);
+  font-weight: 600;
+}
+
+.summaryError {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  background: #fef2f2;
+  color: var(--color-danger);
+  font-weight: 600;
+}

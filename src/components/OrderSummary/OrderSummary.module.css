@@ -1,0 +1,47 @@
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.title {
+  font-size: var(--font-size-lg);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin: 0;
+}
+
+/* Строка итогов — flex: подпись слева, сумма справа */
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.row dd {
+  margin: 0;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.discount {
+  color: var(--color-success);
+}
+
+.total {
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--font-size-lg);
+}
+
+.total dd {
+  color: var(--color-primary);
+}
