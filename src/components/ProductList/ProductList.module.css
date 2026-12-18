@@ -1,0 +1,30 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 3 карточки в ряд на десктопе, 2 на планшете, 1 на телефоне */
+.item {
+  display: flex;
+  flex: 1 1 calc((100% - 2 * var(--space-md)) / 3);
+  max-width: calc((100% - 2 * var(--space-md)) / 3);
+  min-width: 0;
+}
+
+@media (max-width: 1023px) {
+  .item {
+    flex-basis: calc((100% - var(--space-md)) / 2);
+    max-width: calc((100% - var(--space-md)) / 2);
+  }
+}
+
+@media (max-width: 560px) {
+  .item {
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+}
