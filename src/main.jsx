@@ -8,7 +8,7 @@ import './styles/variables.css';
 // Точка входа: роутер + провайдер корзины
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <CartProvider>
         <App />
       </CartProvider>
