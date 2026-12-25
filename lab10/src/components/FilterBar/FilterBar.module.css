@@ -1,0 +1,120 @@
+.panel {
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+/* Поля фильтров — flex с переносом */
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.field label,
+.price legend {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.search {
+  flex: 1 1 100%;
+}
+
+.searchRow {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.searchRow input {
+  flex: 1;
+  min-width: 0;
+}
+
+.form input[type='search'],
+.form input[type='number'],
+.form select {
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.form input[aria-invalid='true'] {
+  border-color: var(--color-danger);
+  background: #fef2f2;
+}
+
+.form select {
+  min-width: 200px;
+  max-width: 100%;
+}
+
+.hint {
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.price {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.priceRow {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.priceRow input {
+  width: 110px;
+}
+
+.error {
+  min-height: 1.2em;
+  color: var(--color-danger);
+  font-size: 13px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+  align-self: center;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  cursor: pointer;
+}
+
+@media (max-width: 560px) {
+  .form select,
+  .field {
+    width: 100%;
+  }
+
+  .priceRow input {
+    width: 100%;
+  }
+
+  .priceRow .field {
+    flex: 1;
+  }
+}
