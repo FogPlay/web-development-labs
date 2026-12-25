@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<title>Загрузка…</title>
+<script>
+// GitHub Pages не знает маршрутов React и на /lab7/search отдаёт эту страницу.
+// Подставляем index.html нужной лабы, адрес в строке браузера не меняется.
+var m = location.pathname.match(/^(.*?\/lab(?:7|10)\/)/);
+if (m) {
+  fetch(m[1]).then(function (r) { return r.text(); }).then(function (html) {
+    document.open(); document.write(html); document.close();
+  });
+} else {
+  addEventListener('DOMContentLoaded', function () { document.body.textContent = 'Страница не найдена'; });
+}
+</script>
+</head>
+<body></body>
+</html>
