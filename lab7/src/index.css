@@ -1,0 +1,351 @@
+/* src/index.css */
+
+/* --- Базовые стили --- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f2f4f7;
+  color: #1d2939;
+}
+
+a {
+  color: #2563eb;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.page-title {
+  font-size: 26px;
+  margin: 8px 0 6px;
+}
+
+.page-subtitle {
+  font-size: 15px;
+  color: #667085;
+  margin: 0 0 20px;
+}
+
+/* --- Шапка (Navbar) --- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #ffffff;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+}
+
+.navbar__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.navbar__logo {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1d2939;
+  text-decoration: none;
+}
+
+.navbar__links {
+  display: flex;
+  gap: 8px;
+}
+
+.navbar__link {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #475467;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.navbar__link:hover {
+  background: #f2f4f7;
+}
+
+/* Класс .active NavLink добавляет автоматически */
+.navbar__link.active {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+/* --- Кнопки --- */
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  background: #2563eb;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.btn:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.btn:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+.btn--ghost {
+  color: #2563eb;
+  background: transparent;
+  border: 2px solid #2563eb;
+  margin-bottom: 20px;
+}
+
+.btn--ghost:hover:not(:disabled) {
+  color: #ffffff;
+}
+
+/* --- Форма поиска --- */
+.search-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.search-form__input {
+  flex: 1;
+  padding: 10px 14px;
+  font-size: 15px;
+  border: 2px solid #d0d5dd;
+  border-radius: 8px;
+  background: #f9fafb;
+  color: #1d2939;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.search-form__input:focus {
+  border-color: #2563eb;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* --- Сообщения --- */
+.message {
+  font-size: 15px;
+  color: #667085;
+}
+
+.message--error {
+  padding: 14px 18px;
+  border-radius: 8px;
+  border: 2px solid #e5484d;
+  background: #fef2f2;
+  color: #b42318;
+}
+
+.message--error p {
+  margin: 0 0 6px;
+}
+
+/* --- Сетка карточек --- */
+.movie-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.movie-card {
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.movie-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+}
+
+.movie-card__link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.movie-card__poster {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  background: #e4e7ec;
+}
+
+.movie-card__body {
+  padding: 12px 14px 14px;
+}
+
+.movie-card__title {
+  font-size: 15px;
+  margin: 0 0 4px;
+  line-height: 1.3;
+}
+
+.movie-card__year {
+  font-size: 13px;
+  color: #667085;
+  margin: 0;
+}
+
+/* --- Страница деталей --- */
+.details__card {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 32px;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+}
+
+.details__poster {
+  width: 100%;
+  border-radius: 8px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  background: #e4e7ec;
+}
+
+.details__title {
+  font-size: 28px;
+  margin: 0 0 12px;
+}
+
+.details__year {
+  color: #667085;
+  font-weight: 400;
+}
+
+.details__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tag {
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 999px;
+  background: #eff4ff;
+  color: #2563eb;
+}
+
+.tag--rating {
+  background: #fef7e6;
+  color: #b54708;
+}
+
+.details__plot {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0 0 20px;
+}
+
+.details__facts {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 8px 16px;
+  margin: 0;
+  font-size: 15px;
+}
+
+.details__facts dt {
+  font-weight: 600;
+  color: #475467;
+}
+
+.details__facts dd {
+  margin: 0;
+}
+
+/* --- Страница 404 --- */
+.not-found {
+  text-align: center;
+  padding: 48px 0;
+}
+
+.not-found__code {
+  font-size: 96px;
+  font-weight: 800;
+  color: #2563eb;
+  margin: 0;
+  line-height: 1;
+}
+
+/* --- Спиннер --- */
+.spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 0;
+}
+
+.spinner__circle {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #d0d5dd;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.spinner__text {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #667085;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --- Адаптив --- */
+@media (max-width: 700px) {
+  .details__card {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  .details__poster {
+    max-width: 260px;
+    margin: 0 auto;
+  }
+
+  .details__facts {
+    grid-template-columns: 1fr;
+  }
+
+  .details__facts dd {
+    margin-bottom: 8px;
+  }
+}
